@@ -39,6 +39,7 @@ export interface ConsonantPhoneme {
   placeNote?: string;
   label: string;
   audioCueWord: string;
+  audioFile: string;
   articulation: {
     vocalFolds: string;
     articulators: string;
@@ -60,6 +61,8 @@ export interface VowelPhoneme {
   symbol: string;
   rpSymbol: string;
   gaSymbol: string;
+  rpAudioFile: string;
+  gaAudioFile: string;
   arpabetGa: string;
   category: 'monophthong' | 'diphthong' | 'r-colored';
   diphthongType?: 'Closing' | 'Centering';
@@ -142,6 +145,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Plosive',
     label: 'Voiceless Bilabial Plosive',
     audioCueWord: 'pie',
+    audioFile: '/audio/consonants/p.wav',
     articulation: {
       vocalFolds: 'Abducted (open) and relaxed; no vocal fold vibration during closure or release.',
       articulators: 'Upper and lower lips press firmly together to form a complete bilabial seal; velum is raised to close the nasal cavity.',
@@ -163,6 +167,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Plosive',
     label: 'Voiced Bilabial Plosive',
     audioCueWord: 'buy',
+    audioFile: '/audio/consonants/b.wav',
     articulation: {
       vocalFolds: 'Adducted and vibrating during voiced articulation (often partially devoiced in word-initial or final position).',
       articulators: 'Both lips close tightly to block oral airflow while the raised velum seals off the nasal port.',
@@ -184,6 +189,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Plosive',
     label: 'Voiceless Alveolar Plosive',
     audioCueWord: 'tie',
+    audioFile: '/audio/consonants/t.wav',
     articulation: {
       vocalFolds: 'Open and stationary; no vibration during the stop hold or release burst.',
       articulators: 'Tongue tip and blade make firm contact against the alveolar ridge; sides of the tongue seal against upper molars.',
@@ -205,6 +211,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Plosive',
     label: 'Voiced Alveolar Plosive',
     audioCueWord: 'die',
+    audioFile: '/audio/consonants/d.wav',
     articulation: {
       vocalFolds: 'Brought together to vibrate as voicing sustains across the closure and release.',
       articulators: 'Tongue tip/blade presses firmly against the alveolar ridge with the velum raised.',
@@ -226,6 +233,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Plosive',
     label: 'Voiceless Velar Plosive',
     audioCueWord: 'key',
+    audioFile: '/audio/consonants/k.wav',
     articulation: {
       vocalFolds: 'Open and non-vibrating throughout closure and release.',
       articulators: 'Dorsum (back) of the tongue rises to make an airtight seal against the soft palate (velum).',
@@ -247,6 +255,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Plosive',
     label: 'Voiced Velar Plosive',
     audioCueWord: 'go',
+    audioFile: '/audio/consonants/g.wav',
     articulation: {
       vocalFolds: 'Adducted and vibrating to produce voicing throughout the stop.',
       articulators: 'Back of the tongue presses firmly against the velum while the velum blocks the nasal passage.',
@@ -270,6 +279,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Fricative',
     label: 'Voiceless Labiodental Fricative',
     audioCueWord: 'fine',
+    audioFile: '/audio/consonants/f.wav',
     articulation: {
       vocalFolds: 'Abducted (open) with no vocal fold vibration.',
       articulators: 'Inner surface of the lower lip rises gently to make light contact with the cutting edge of the upper front teeth.',
@@ -291,6 +301,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Fricative',
     label: 'Voiced Labiodental Fricative',
     audioCueWord: 'vine',
+    audioFile: '/audio/consonants/v.wav',
     articulation: {
       vocalFolds: 'Adducted and vibrating during the entire fricative constriction.',
       articulators: 'Lower lip makes light contact against the upper incisors while the velum remains raised.',
@@ -312,6 +323,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Fricative',
     label: 'Voiceless Dental Fricative',
     audioCueWord: 'think',
+    audioFile: '/audio/consonants/th.wav',
     articulation: {
       vocalFolds: 'Wide apart and relaxed; completely voiceless.',
       articulators: 'Tongue tip approaches or lightly touches the back edge (or slightly between) the upper front incisors.',
@@ -333,6 +345,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Fricative',
     label: 'Voiced Dental Fricative',
     audioCueWord: 'this',
+    audioFile: '/audio/consonants/dh.wav',
     articulation: {
       vocalFolds: 'Adducted and vibrating steadily throughout.',
       articulators: 'Tongue tip rests lightly behind or between the upper front teeth, creating a narrow dental channel.',
@@ -354,6 +367,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Fricative',
     label: 'Voiceless Alveolar Fricative',
     audioCueWord: 'see',
+    audioFile: '/audio/consonants/s.wav',
     articulation: {
       vocalFolds: 'Abducted; no glottal vibration.',
       articulators: 'Tongue tip/blade approaches the alveolar ridge while forming a narrow central groove; sides seal against upper teeth.',
@@ -375,6 +389,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Fricative',
     label: 'Voiced Alveolar Fricative',
     audioCueWord: 'zoo',
+    audioFile: '/audio/consonants/z.wav',
     articulation: {
       vocalFolds: 'Adducted and vibrating continuously during frication.',
       articulators: 'Tongue tip/blade forms a narrow central groove just below the alveolar ridge, matching /s/ in place.',
@@ -396,6 +411,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Fricative',
     label: 'Voiceless Post-alveolar Fricative',
     audioCueWord: 'she',
+    audioFile: '/audio/consonants/sh.wav',
     articulation: {
       vocalFolds: 'Open and relaxed; voiceless throughout.',
       articulators: 'Tongue blade and front rise toward the back of the alveolar ridge and hard palate; lips are typically slightly rounded and protruded.',
@@ -417,6 +433,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Fricative',
     label: 'Voiced Post-alveolar Fricative',
     audioCueWord: 'measure',
+    audioFile: '/audio/consonants/zh.wav',
     articulation: {
       vocalFolds: 'Vibrating continuously through the post-alveolar constriction.',
       articulators: 'Tongue blade and front arch toward the post-alveolar / palato-alveolar zone with gentle lip rounding.',
@@ -438,6 +455,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Fricative',
     label: 'Voiceless Glottal Fricative',
     audioCueWord: 'hat',
+    audioFile: '/audio/consonants/hh.wav',
     articulation: {
       vocalFolds: 'Brought close enough to generate turbulent friction at the glottis without periodic vibration.',
       articulators: 'The oral cavity already anticipates the tongue and lip posture of the following vowel.',
@@ -461,6 +479,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Affricate',
     label: 'Voiceless Post-alveolar Affricate',
     audioCueWord: 'church',
+    audioFile: '/audio/consonants/ch.wav',
     articulation: {
       vocalFolds: 'Open and non-vibrating for both stop and fricative phases.',
       articulators: 'Tongue blade seals firmly against the post-alveolar region (slightly retracted compared to /t/), with slight lip rounding.',
@@ -482,6 +501,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Affricate',
     label: 'Voiced Post-alveolar Affricate',
     audioCueWord: 'judge',
+    audioFile: '/audio/consonants/jh.wav',
     articulation: {
       vocalFolds: 'Adducted and vibrating during closure and fricative release.',
       articulators: 'Tongue blade and front press against the post-alveolar zone, lips lightly rounded.',
@@ -505,6 +525,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Nasal',
     label: 'Voiced Bilabial Nasal',
     audioCueWord: 'my',
+    audioFile: '/audio/consonants/m.wav',
     articulation: {
       vocalFolds: 'Adducted and vibrating steadily as a sonorant consonant.',
       articulators: 'Upper and lower lips close completely while the velum lowers to open the velopharyngeal port.',
@@ -526,6 +547,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Nasal',
     label: 'Voiced Alveolar Nasal',
     audioCueWord: 'no',
+    audioFile: '/audio/consonants/n.wav',
     articulation: {
       vocalFolds: 'Vibrating continuously without friction.',
       articulators: 'Tongue tip and sides seal tightly against the alveolar ridge and upper teeth; velum is lowered.',
@@ -547,6 +569,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Nasal',
     label: 'Voiced Velar Nasal',
     audioCueWord: 'sing',
+    audioFile: '/audio/consonants/ng.wav',
     articulation: {
       vocalFolds: 'Vibrating continuously.',
       articulators: 'Back of the tongue rises to seal against the lowered velum, closing the oral cavity at the back.',
@@ -570,6 +593,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Lateral Approximant',
     label: 'Voiced Alveolar Lateral Approximant',
     audioCueWord: 'light',
+    audioFile: '/audio/consonants/l.wav',
     articulation: {
       vocalFolds: 'Adducted and vibrating smoothly.',
       articulators: 'Tongue tip contacts the center of the alveolar ridge while one or both sides of the tongue lower.',
@@ -594,6 +618,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     placeNote: 'Labial-velar (co-articulated bilabial & velar)',
     label: 'Voiced Labial-velar Approximant',
     audioCueWord: 'wine',
+    audioFile: '/audio/consonants/w.wav',
     articulation: {
       vocalFolds: 'Vibrating continuously as a vocalic glide.',
       articulators: 'Lips round and protrude tightly while the back of the tongue simultaneously raises toward the velum (like a rapid /uː/ glide).',
@@ -616,6 +641,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     placeNote: 'Post-alveolar / Alveolar (often broad /r/)',
     label: 'Voiced Alveolar Approximant',
     audioCueWord: 'right',
+    audioFile: '/audio/consonants/r.wav',
     articulation: {
       vocalFolds: 'Vibrating continuously.',
       articulators: 'Tongue tip curls slightly upward toward the post-alveolar ridge (retroflex) or the tongue body bunches toward the palate without touching.',
@@ -637,6 +663,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
     manner: 'Approximant',
     label: 'Voiced Palatal Approximant',
     audioCueWord: 'yes',
+    audioFile: '/audio/consonants/y.wav',
     articulation: {
       vocalFolds: 'Adducted and vibrating throughout.',
       articulators: 'Front/blade of the tongue arches high toward the hard palate (matching the posture of /iː/), then glides rapidly to the following vowel.',
@@ -658,6 +685,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'iː',
     rpSymbol: 'iː',
     gaSymbol: 'i',
+    rpAudioFile: '/audio/rp/rp_FLEECE.wav',
+    gaAudioFile: '/audio/ga/ga_FLEECE.wav',
     arpabetGa: 'IY',
     category: 'monophthong',
     accentFocus: 'both',
@@ -682,6 +711,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɪ',
     rpSymbol: 'ɪ',
     gaSymbol: 'ɪ',
+    rpAudioFile: '/audio/rp/rp_KIT.wav',
+    gaAudioFile: '/audio/ga/ga_KIT.wav',
     arpabetGa: 'IH',
     category: 'monophthong',
     accentFocus: 'both',
@@ -706,6 +737,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'e',
     rpSymbol: 'e',
     gaSymbol: 'ɛ',
+    rpAudioFile: '/audio/rp/rp_DRESS.wav',
+    gaAudioFile: '/audio/ga/ga_DRESS.wav',
     arpabetGa: 'EH',
     category: 'monophthong',
     accentFocus: 'both',
@@ -730,6 +763,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'æ',
     rpSymbol: 'æ',
     gaSymbol: 'æ',
+    rpAudioFile: '/audio/rp/rp_TRAP.wav',
+    gaAudioFile: '/audio/ga/ga_TRAP.wav',
     arpabetGa: 'AE',
     category: 'monophthong',
     accentFocus: 'both',
@@ -754,6 +789,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ə',
     rpSymbol: 'ə',
     gaSymbol: 'ə',
+    rpAudioFile: '/audio/rp/rp_commA.wav',
+    gaAudioFile: '/audio/ga/ga_commA.wav',
     arpabetGa: 'AH',
     category: 'monophthong',
     accentFocus: 'both',
@@ -778,6 +815,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɜː',
     rpSymbol: 'ɜː',
     gaSymbol: 'ɝ',
+    rpAudioFile: '/audio/rp/rp_NURSE.wav',
+    gaAudioFile: '/audio/ga/ga_NURSE.wav',
     arpabetGa: 'ER',
     category: 'monophthong',
     accentFocus: 'RP',
@@ -802,6 +841,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ʌ',
     rpSymbol: 'ʌ',
     gaSymbol: 'ʌ',
+    rpAudioFile: '/audio/rp/rp_STRUT.wav',
+    gaAudioFile: '/audio/ga/ga_STRUT.wav',
     arpabetGa: 'AH',
     category: 'monophthong',
     accentFocus: 'both',
@@ -826,6 +867,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'uː',
     rpSymbol: 'uː',
     gaSymbol: 'u',
+    rpAudioFile: '/audio/rp/rp_GOOSE.wav',
+    gaAudioFile: '/audio/ga/ga_GOOSE.wav',
     arpabetGa: 'UW',
     category: 'monophthong',
     accentFocus: 'both',
@@ -850,6 +893,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ʊ',
     rpSymbol: 'ʊ',
     gaSymbol: 'ʊ',
+    rpAudioFile: '/audio/rp/rp_FOOT.wav',
+    gaAudioFile: '/audio/ga/ga_FOOT.wav',
     arpabetGa: 'UH',
     category: 'monophthong',
     accentFocus: 'both',
@@ -874,6 +919,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɔː',
     rpSymbol: 'ɔː',
     gaSymbol: 'ɔ',
+    rpAudioFile: '/audio/rp/rp_THOUGHT.wav',
+    gaAudioFile: '/audio/ga/ga_THOUGHT.wav',
     arpabetGa: 'AO',
     category: 'monophthong',
     accentFocus: 'both',
@@ -898,6 +945,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɒ',
     rpSymbol: 'ɒ',
     gaSymbol: 'ɑ',
+    rpAudioFile: '/audio/rp/rp_LOT.wav',
+    gaAudioFile: '/audio/ga/ga_LOT_PALM.wav',
     arpabetGa: 'AA',
     category: 'monophthong',
     accentFocus: 'RP',
@@ -922,6 +971,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɑː',
     rpSymbol: 'ɑː',
     gaSymbol: 'ɑ',
+    rpAudioFile: '/audio/rp/rp_PALM.wav',
+    gaAudioFile: '/audio/ga/ga_LOT_PALM.wav',
     arpabetGa: 'AA',
     category: 'monophthong',
     accentFocus: 'both',
@@ -948,6 +999,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'eɪ',
     rpSymbol: 'eɪ',
     gaSymbol: 'eɪ',
+    rpAudioFile: '/audio/rp/rp_FACE.wav',
+    gaAudioFile: '/audio/ga/ga_FACE.wav',
     arpabetGa: 'EY',
     category: 'diphthong',
     diphthongType: 'Closing',
@@ -975,6 +1028,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'aɪ',
     rpSymbol: 'aɪ',
     gaSymbol: 'aɪ',
+    rpAudioFile: '/audio/rp/rp_PRICE.wav',
+    gaAudioFile: '/audio/ga/ga_PRICE.wav',
     arpabetGa: 'AY',
     category: 'diphthong',
     diphthongType: 'Closing',
@@ -1002,6 +1057,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɔɪ',
     rpSymbol: 'ɔɪ',
     gaSymbol: 'ɔɪ',
+    rpAudioFile: '/audio/rp/rp_CHOICE.wav',
+    gaAudioFile: '/audio/ga/ga_CHOICE.wav',
     arpabetGa: 'OY',
     category: 'diphthong',
     diphthongType: 'Closing',
@@ -1029,6 +1086,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'əʊ',
     rpSymbol: 'əʊ',
     gaSymbol: 'oʊ',
+    rpAudioFile: '/audio/rp/rp_GOAT.wav',
+    gaAudioFile: '/audio/ga/ga_GOAT.wav',
     arpabetGa: 'OW',
     category: 'diphthong',
     diphthongType: 'Closing',
@@ -1056,6 +1115,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'aʊ',
     rpSymbol: 'aʊ',
     gaSymbol: 'aʊ',
+    rpAudioFile: '/audio/rp/rp_MOUTH.wav',
+    gaAudioFile: '/audio/ga/ga_MOUTH.wav',
     arpabetGa: 'AW',
     category: 'diphthong',
     diphthongType: 'Closing',
@@ -1085,6 +1146,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɪə',
     rpSymbol: 'ɪə',
     gaSymbol: 'ɪɹ',
+    rpAudioFile: '/audio/rp/rp_NEAR.wav',
+    gaAudioFile: '/audio/ga/ga_NEAR.wav',
     arpabetGa: 'IH R',
     category: 'diphthong',
     diphthongType: 'Centering',
@@ -1112,6 +1175,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'eə',
     rpSymbol: 'eə',
     gaSymbol: 'ɛɹ',
+    rpAudioFile: '/audio/rp/rp_SQUARE.wav',
+    gaAudioFile: '/audio/ga/ga_SQUARE.wav',
     arpabetGa: 'EH R',
     category: 'diphthong',
     diphthongType: 'Centering',
@@ -1139,6 +1204,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ʊə',
     rpSymbol: 'ʊə',
     gaSymbol: 'ʊɹ',
+    rpAudioFile: '/audio/rp/rp_CURE.wav',
+    gaAudioFile: '/audio/ga/ga_CURE.wav',
     arpabetGa: 'UH R',
     category: 'diphthong',
     diphthongType: 'Centering',
@@ -1168,6 +1235,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɝ',
     rpSymbol: 'ɜː',
     gaSymbol: 'ɝ',
+    rpAudioFile: '/audio/rp/rp_NURSE.wav',
+    gaAudioFile: '/audio/ga/ga_NURSE.wav',
     arpabetGa: 'ER',
     category: 'r-colored',
     accentFocus: 'GA',
@@ -1192,6 +1261,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɚ',
     rpSymbol: 'ə',
     gaSymbol: 'ɚ',
+    rpAudioFile: '/audio/rp/rp_commA.wav',
+    gaAudioFile: '/audio/ga/ga_lettER.wav',
     arpabetGa: 'ER',
     category: 'r-colored',
     accentFocus: 'GA',
@@ -1216,6 +1287,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɑɹ',
     rpSymbol: 'ɑː',
     gaSymbol: 'ɑɹ',
+    rpAudioFile: '/audio/rp/rp_PALM.wav',
+    gaAudioFile: '/audio/ga/ga_START.wav',
     arpabetGa: 'AA R',
     category: 'r-colored',
     accentFocus: 'GA',
@@ -1240,6 +1313,8 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɔɹ',
     rpSymbol: 'ɔː',
     gaSymbol: 'ɔɹ',
+    rpAudioFile: '/audio/rp/rp_THOUGHT.wav',
+    gaAudioFile: '/audio/ga/ga_NORTH.wav',
     arpabetGa: 'AO R',
     category: 'r-colored',
     accentFocus: 'GA',

@@ -12,12 +12,12 @@ interface PhoneticsContextValue {
   toggleRate: () => void;
   isHeaderHidden: boolean;
   showHeader: () => void;
-  speak: (text: string, options?: { accent?: Accent; rate?: SpeechRate; id?: string }) => void;
+  speak: (text: string, options?: { accent?: Accent; rate?: SpeechRate; id?: string; audioUrl?: string }) => void;
   stopSpeech: () => void;
   isSpeaking: boolean;
   activeSpeechId: string | null;
   isSpeechSupported: boolean;
-  audioSource: 'studio' | 'browser';
+  audioSource: 'phoneme' | 'studio' | 'browser';
   selectedVoiceName: string;
 }
 

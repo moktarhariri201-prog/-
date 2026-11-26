@@ -381,11 +381,19 @@ export function QuizLabModule() {
                   <h3 className="font-serif text-xl font-semibold text-[#1c1917]">
                     Select Voicing, Place, and Manner of Articulation
                   </h3>
-                  <div className="mt-2">
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <AudioButton
+                      text={artQ.target.audioCueWord}
+                      audioUrl={artQ.target.audioFile}
+                      speechId={`art-phoneme-${artQ.target.id}`}
+                      label={`Hear /${artQ.target.symbol}/`}
+                      variant="primary"
+                      size="sm"
+                    />
                     <AudioButton
                       text={artQ.target.audioCueWord}
                       speechId={`art-q-${artQ.target.id}`}
-                      label={`Hear cue "${artQ.target.audioCueWord}"`}
+                      label={`Cue "${artQ.target.audioCueWord}"`}
                       size="sm"
                       showSpeedToggle
                     />

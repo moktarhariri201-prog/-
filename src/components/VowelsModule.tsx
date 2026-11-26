@@ -53,10 +53,14 @@ export function VowelsModule() {
 
   const handleSelectVowel = (vowel: VowelPhoneme) => {
     setSelectedId(vowel.id);
-    const firstWord = vowel.examples[0]?.word;
-    if (firstWord) {
-      speak(firstWord, { accent, rate, id: `vowel-${vowel.id}` });
-    }
+    const firstWord = vowel.examples[0]?.word ?? 'vowel';
+    const phonemeAudio = accent === 'RP' ? vowel.rpAudioFile : vowel.gaAudioFile;
+    speak(firstWord, {
+      accent,
+      rate,
+      id: `vowel-${vowel.id}`,
+      audioUrl: phonemeAudio,
+    });
   };
 
   return (
@@ -491,17 +495,19 @@ export function VowelsModule() {
 
             {/* Audio Bar */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e7e5e4] bg-[#fbf9f5] px-3.5 py-2.5">
-              <span className="text-xs text-[#57534e]">
-                Sample:{' '}
-                <strong className="font-semibold text-[#1c1917]">
-                  &ldquo;{selectedVowel.examples[0]?.word}&rdquo;
-                </strong>
-              </span>
+              <AudioButton
+                text={selectedVowel.examples[0]?.word ?? 'vowel'}
+                audioUrl={accent === 'RP' ? selectedVowel.rpAudioFile : selectedVowel.gaAudioFile}
+                speechId={`vowel-phoneme-${selectedVowel.id}`}
+                label={`Phoneme /${getDisplaySymbol(selectedVowel)}/`}
+                variant="primary"
+                size="sm"
+              />
               <AudioButton
                 text={selectedVowel.examples[0]?.word ?? 'vowel'}
                 speechId={`vowel-inspector-${selectedVowel.id}`}
-                label="Play Word"
-                variant="primary"
+                label={`Word "${selectedVowel.examples[0]?.word}"`}
+                variant="secondary"
                 size="sm"
                 showSpeedToggle
               />

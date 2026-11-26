@@ -7,6 +7,7 @@ import type { Accent } from '@/data/phoneticsData';
 
 interface AudioButtonProps {
   text: string;
+  audioUrl?: string;
   speechId?: string;
   label?: string;
   accentOverride?: Accent;
@@ -18,6 +19,7 @@ interface AudioButtonProps {
 
 export function AudioButton({
   text,
+  audioUrl,
   speechId,
   label,
   accentOverride,
@@ -50,7 +52,7 @@ export function AudioButton({
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          speak(text, { accent: accentOverride ?? accent, rate, id });
+          speak(text, { accent: accentOverride ?? accent, rate, id, audioUrl });
         }}
         title={`Pronounce "${text}" (${accentOverride ?? accent} at ${rate}x)`}
         className={`inline-flex items-center font-medium transition-all ${sizeClasses} ${variantClasses} ${

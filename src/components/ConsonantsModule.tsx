@@ -42,7 +42,12 @@ export function ConsonantsModule() {
 
   const handleSelectPhoneme = (phoneme: ConsonantPhoneme) => {
     setSelectedId(phoneme.id);
-    speak(phoneme.audioCueWord, { accent, rate, id: `consonant-${phoneme.id}` });
+    speak(phoneme.audioCueWord, {
+      accent,
+      rate,
+      id: `consonant-${phoneme.id}`,
+      audioUrl: phoneme.audioFile,
+    });
   };
 
   const renderCellButton = (phoneme: ConsonantPhoneme | undefined, side: 'left' | 'right') => {
@@ -230,15 +235,19 @@ export function ConsonantsModule() {
 
             {/* Audio Control Bar */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e7e5e4] bg-[#fbf9f5] px-3.5 py-2.5">
-              <div className="text-xs text-[#57534e]">
-                Cue word:{' '}
-                <span className="font-semibold text-[#1c1917]">&ldquo;{selectedConsonant.audioCueWord}&rdquo;</span>
-              </div>
               <AudioButton
                 text={selectedConsonant.audioCueWord}
-                speechId={`inspector-${selectedConsonant.id}`}
-                label="Play Sound"
+                audioUrl={selectedConsonant.audioFile}
+                speechId={`inspector-phoneme-${selectedConsonant.id}`}
+                label={`Phoneme /${selectedConsonant.symbol}/`}
                 variant="primary"
+                size="sm"
+              />
+              <AudioButton
+                text={selectedConsonant.audioCueWord}
+                speechId={`inspector-word-${selectedConsonant.id}`}
+                label={`Word "${selectedConsonant.audioCueWord}"`}
+                variant="secondary"
                 size="sm"
                 showSpeedToggle
               />

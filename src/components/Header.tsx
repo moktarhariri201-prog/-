@@ -127,7 +127,13 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
               <Volume2 className="h-3.5 w-3.5 text-[#d97706]" />
               <span className="max-w-[160px] truncate">
                 {isSpeechSupported
-                  ? `${accent === 'RP' ? 'UK' : 'US'} · ${audioSource === 'studio' ? 'Studio Audio' : 'Browser TTS'}`
+                  ? `${accent === 'RP' ? 'UK' : 'US'} · ${
+                      audioSource === 'phoneme'
+                        ? 'Phoneme WAV'
+                        : audioSource === 'studio'
+                          ? 'Studio Audio'
+                          : 'Browser TTS'
+                    }`
                   : 'No Audio'}
               </span>
             </div>

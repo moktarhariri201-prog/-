@@ -7,6 +7,7 @@ interface SpeakOptions {
   accent?: Accent;
   rate?: SpeechRate;
   id?: string;
+  audioUrl?: string;
 }
 
 interface CachedWordAudio {
@@ -152,7 +153,7 @@ export function useSpeech(defaultAccent: Accent = 'RP', defaultRate: SpeechRate 
   const isSynthSupported = useSyncExternalStore(emptySubscribe, getSynthSupported, () => false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [audioSource, setAudioSource] = useState<'studio' | 'browser'>('studio');
+  const [audioSource, setAudioSource] = useState<'phoneme' | 'studio' | 'browser'>('phoneme');
 
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -295,6 +296,40 @@ export function useSpeech(defaultAccent: Accent = 'RP', defaultRate: SpeechRate 
       setIsSpeaking(true);
       setActiveId(speechId);
 
+      // Direct local phoneme WAV playback when an audioUrl is supplied
+      if (options?.audioUrl && 'Audio' in window) {
+        try {
+          const localAudio = new Audio(options.audioUrl);
+          localAudio.playbackRate = rate;
+          if ('preservesPitch' in localAudio) {
+            localAudio.preservesPitch = true;
+          }
+
+          localAudio.onended = () => {
+            if (requestSeqRef.current === seq) {
+              setIsSpeaking(false);
+              setActiveId(null);
+              audioRef.current = null;
+            }
+          };
+
+          localAudio.onerror = () => {
+            if (requestSeqRef.current === seq) {
+              audioRef.current = null;
+              speakWithBrowserTts(cleanText, accent, rate, speechId, seq);
+            }
+          };
+
+          audioRef.current = localAudio;
+          setAudioSource('phoneme');
+          await localAudio.play();
+          return;
+        } catch {
+          if (requestSeqRef.current !== seq) return;
+          audioRef.current = null;
+        }
+      }
+
       // Single-word lookup via Free Dictionary API (human studio RP/GA MP3 recordings)
       const isSingleWord = /^[a-zA-Z'-]+$/.test(cleanText);
       if (isSingleWord && 'Audio' in window) {
@@ -357,10 +392,12 @@ export function useSpeech(defaultAccent: Accent = 'RP', defaultRate: SpeechRate 
     audioSource,
     voicesCount: voices.length,
     selectedVoiceName:
-      audioSource === 'studio'
-        ? `Dictionary Studio (${defaultAccent === 'RP' ? 'UK RP' : 'US GA'})`
-        : defaultAccent === 'RP'
-          ? selectedRpVoice?.name ?? 'en-GB (System Fallback)'
-          : selectedGaVoice?.name ?? 'en-US (System Fallback)',
+      audioSource === 'phoneme'
+        ? `Phoneme WAV (${defaultAccent === 'RP' ? 'UK RP' : 'US GA'})`
+        : audioSource === 'studio'
+          ? `Dictionary Studio (${defaultAccent === 'RP' ? 'UK RP' : 'US GA'})`
+          : defaultAccent === 'RP'
+            ? selectedRpVoice?.name ?? 'en-GB (System Fallback)'
+            : selectedGaVoice?.name ?? 'en-US (System Fallback)',
   };
 }
