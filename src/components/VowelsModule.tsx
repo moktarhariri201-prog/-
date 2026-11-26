@@ -10,7 +10,7 @@ const HEIGHT_ROWS: VowelPhoneme['chartRow'][] = ['Close', 'Close-mid', 'Open-mid
 const BACKNESS_COLS: VowelPhoneme['backness'][] = ['Front', 'Central', 'Back'];
 
 export function VowelsModule() {
-  const { accent, rate, speak } = usePhonetics();
+  const { accent, rate, speak, isHeaderHidden } = usePhonetics();
   const [selectedId, setSelectedId] = useState<string>('i-long');
   const [chartLayer, setChartLayer] = useState<'monophthongs' | 'diphthongs'>('monophthongs');
 
@@ -453,7 +453,11 @@ export function VowelsModule() {
 
         {/* Right Panel: Selected Vowel Inspector */}
         <aside className="xl:col-span-5 2xl:col-span-4">
-          <div className="sticky top-32 rounded-2xl border border-[#e7e5e4] bg-[#f5f2eb] p-5 shadow-xs sm:p-6">
+          <div
+            className={`sticky rounded-2xl border border-[#e7e5e4] bg-[#f5f2eb] p-5 shadow-xs transition-[top] duration-300 ease-out sm:p-6 ${
+              isHeaderHidden ? 'top-6' : 'top-32'
+            }`}
+          >
             <div className="flex items-start gap-4 border-b border-[#e7e5e4] pb-4">
               <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-[#d97706]/35 bg-[#fbf9f5] shadow-xs">
                 <span className="ipa-font text-3xl font-semibold text-[#b45309]">

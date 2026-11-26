@@ -14,7 +14,7 @@ import { usePhonetics } from '@/components/PhoneticsContext';
 import { AudioButton } from '@/components/AudioButton';
 
 export function ConsonantsModule() {
-  const { accent, rate, speak } = usePhonetics();
+  const { accent, rate, speak, isHeaderHidden } = usePhonetics();
   const [selectedId, setSelectedId] = useState<string>('tsh');
   const [voicingFilter, setVoicingFilter] = useState<'All' | 'Voiceless' | 'Voiced'>('All');
 
@@ -188,7 +188,11 @@ export function ConsonantsModule() {
 
         {/* Articulation Inspector Panel */}
         <aside className="xl:col-span-5 2xl:col-span-4">
-          <div className="sticky top-32 rounded-2xl border border-[#e7e5e4] bg-[#f5f2eb] p-5 shadow-xs sm:p-6">
+          <div
+            className={`sticky rounded-2xl border border-[#e7e5e4] bg-[#f5f2eb] p-5 shadow-xs transition-[top] duration-300 ease-out sm:p-6 ${
+              isHeaderHidden ? 'top-6' : 'top-32'
+            }`}
+          >
             {/* Inspector Header */}
             <div className="flex items-start justify-between gap-4 border-b border-[#e7e5e4] pb-4">
               <div className="flex items-center gap-4">

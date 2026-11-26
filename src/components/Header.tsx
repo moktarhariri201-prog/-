@@ -27,11 +27,24 @@ const TABS: { id: ActiveTab; label: string; shortLabel: string; icon: React.Comp
 ];
 
 export function Header({ activeTab, onTabChange }: HeaderProps) {
-  const { accent, setAccent, rate, toggleRate, selectedVoiceName, isSpeechSupported } =
-    usePhonetics();
+  const {
+    accent,
+    setAccent,
+    rate,
+    toggleRate,
+    selectedVoiceName,
+    isSpeechSupported,
+    isHeaderHidden,
+    showHeader,
+  } = usePhonetics();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#e7e5e4] bg-[#fbf9f5]/95 backdrop-blur-md">
+    <header
+      onFocusCapture={showHeader}
+      className={`sticky top-0 z-30 border-b border-[#e7e5e4] bg-[#fbf9f5]/95 backdrop-blur-md transition-transform duration-300 ease-out will-change-transform ${
+        isHeaderHidden ? '-translate-y-full pointer-events-none' : 'translate-y-0'
+      }`}
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Row: Brand + Global Accent & Speed Controls */}
         <div className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between">
