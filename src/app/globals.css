@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf9f5;
+  --surface: #f5f2eb;
+  --border: #e7e5e4;
+  --foreground: #1c1917;
+  --muted: #57534e;
+  --accent: #d97706;
+  --accent-strong: #b45309;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+}
+
+body {
+  background-color: #fbf9f5;
+  color: #1c1917;
+}
+
+.ipa-font {
+  font-family: var(--font-ipa), "Charis SIL", "Doulos SIL", "Gentium Plus", "Segoe UI", "Noto Sans", sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 180ms ease-out;
+}
