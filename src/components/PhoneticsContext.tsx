@@ -17,6 +17,7 @@ interface PhoneticsContextValue {
   isSpeaking: boolean;
   activeSpeechId: string | null;
   isSpeechSupported: boolean;
+  audioSource: 'studio' | 'browser';
   selectedVoiceName: string;
 }
 
@@ -84,6 +85,7 @@ export function PhoneticsProvider({ children }: { children: React.ReactNode }) {
         isSpeaking: speech.isSpeaking,
         activeSpeechId: speech.activeId,
         isSpeechSupported: speech.isSupported,
+        audioSource: speech.audioSource,
         selectedVoiceName: speech.selectedVoiceName,
       }}
     >

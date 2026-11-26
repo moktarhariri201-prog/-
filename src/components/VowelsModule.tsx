@@ -2,7 +2,12 @@
 
 import React, { useMemo, useState } from 'react';
 import { CircleDot, MoveRight, Sparkles } from 'lucide-react';
-import { VOWELS, type VowelPhoneme } from '@/data/phoneticsData';
+import {
+  KEY_RP_GA_DIFFERENCES,
+  VOWELS,
+  WELLS_LEXICAL_SETS,
+  type VowelPhoneme,
+} from '@/data/phoneticsData';
 import { usePhonetics } from '@/components/PhoneticsContext';
 import { AudioButton } from '@/components/AudioButton';
 
@@ -465,9 +470,14 @@ export function VowelsModule() {
                 </span>
               </div>
               <div className="min-w-0">
-                <span className="inline-flex items-center rounded-full bg-[#d97706]/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#b45309]">
-                  {selectedVowel.lexicalSet} Set
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center rounded-full bg-[#d97706]/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#b45309]">
+                    {selectedVowel.lexicalSet} Set
+                  </span>
+                  <span className="inline-flex items-center rounded-full border border-[#e7e5e4] bg-[#fbf9f5] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#57534e]">
+                    ARPAbet: {selectedVowel.arpabetGa}
+                  </span>
+                </div>
                 <h3 className="mt-1.5 font-serif text-lg font-semibold text-[#1c1917]">
                   {selectedVowel.height} {selectedVowel.backness} {selectedVowel.rounding}
                 </h3>
@@ -610,6 +620,104 @@ export function VowelsModule() {
             </div>
           </div>
         </aside>
+      </div>
+
+      {/* Key RP vs GA Differences + Complete 27 Wells Lexical Sets */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* 10 Key RP vs GA Differences */}
+        <section className="rounded-2xl border border-[#e7e5e4] bg-[#fbf9f5] p-5 shadow-xs lg:col-span-5">
+          <h3 className="font-serif text-lg font-semibold text-[#1c1917]">
+            10 Key RP vs. GA Differences
+          </h3>
+          <p className="mt-0.5 text-xs text-[#57534e]">
+            Systematic phonological contrasts between Received Pronunciation and General American.
+          </p>
+
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#e7e5e4] text-[10px] font-semibold uppercase tracking-wider text-[#57534e]">
+                  <th className="py-2 pr-2">Feature</th>
+                  <th className={`px-2 py-2 ${accent === 'RP' ? 'text-[#b45309]' : ''}`}>RP (UK)</th>
+                  <th className={`pl-2 py-2 ${accent === 'GA' ? 'text-[#b45309]' : ''}`}>GA (US)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e7e5e4]">
+                {KEY_RP_GA_DIFFERENCES.map((row) => (
+                  <tr key={row.feature} className="hover:bg-[#f5f2eb]/60">
+                    <td className="py-2 pr-2 font-semibold text-[#1c1917]">{row.feature}</td>
+                    <td className="ipa-font px-2 py-2 text-[#57534e]">{row.rp}</td>
+                    <td className="ipa-font pl-2 py-2 text-[#57534e]">{row.ga}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Complete 27 Wells' Lexical Sets */}
+        <section className="rounded-2xl border border-[#e7e5e4] bg-[#fbf9f5] p-5 shadow-xs lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-serif text-lg font-semibold text-[#1c1917]">
+                Wells&apos; 27 Lexical Sets (with ARPAbet)
+              </h3>
+              <p className="mt-0.5 text-xs text-[#57534e]">
+                Complete cross-accent vowel reference including CLOTH, NORTH, FORCE, happY, lettER, and commA. Click any word to hear it.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 max-h-[420px] overflow-auto rounded-xl border border-[#e7e5e4]">
+            <table className="w-full min-w-[560px] border-collapse text-left text-xs">
+              <thead className="sticky top-0 bg-[#f5f2eb] text-[10px] font-semibold uppercase tracking-wider text-[#57534e]">
+                <tr className="border-b border-[#e7e5e4]">
+                  <th className="px-3 py-2">Lexical Set</th>
+                  <th className={`px-2 py-2 ${accent === 'RP' ? 'text-[#b45309]' : ''}`}>RP</th>
+                  <th className={`px-2 py-2 ${accent === 'GA' ? 'text-[#b45309]' : ''}`}>GA</th>
+                  <th className="px-2 py-2">ARPAbet</th>
+                  <th className="px-3 py-2">Examples</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e7e5e4]">
+                {WELLS_LEXICAL_SETS.map((entry) => (
+                  <tr key={entry.set} className="hover:bg-[#f5f2eb]/50">
+                    <td className="px-3 py-2 font-semibold text-[#1c1917]">
+                      {entry.set}
+                      {entry.notes && (
+                        <span className="block text-[10px] font-normal text-[#78716c]">
+                          {entry.notes}
+                        </span>
+                      )}
+                    </td>
+                    <td className="ipa-font px-2 py-2 font-semibold text-[#b45309]">
+                      /{entry.rpIpa}/
+                    </td>
+                    <td className="ipa-font px-2 py-2 font-semibold text-[#1c1917]">
+                      /{entry.gaIpa}/
+                    </td>
+                    <td className="px-2 py-2 font-mono text-[11px] text-[#57534e]">
+                      {entry.arpabetGa}
+                    </td>
+                    <td className="px-3 py-2">
+                      <div className="flex flex-wrap gap-1">
+                        {entry.examples.map((word) => (
+                          <AudioButton
+                            key={`${entry.set}-${word}`}
+                            text={word}
+                            speechId={`wells-${entry.set}-${word}`}
+                            label={word}
+                            size="sm"
+                          />
+                        ))}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
     </div>
   );

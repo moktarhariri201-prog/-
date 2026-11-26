@@ -32,6 +32,7 @@ export interface ConsonantExample {
 export interface ConsonantPhoneme {
   id: string;
   symbol: string;
+  arpabet: string;
   voicing: Voicing;
   place: PlaceOfArticulation;
   manner: MannerOfArticulation;
@@ -59,6 +60,7 @@ export interface VowelPhoneme {
   symbol: string;
   rpSymbol: string;
   gaSymbol: string;
+  arpabetGa: string;
   category: 'monophthong' | 'diphthong' | 'r-colored';
   diphthongType?: 'Closing' | 'Centering';
   accentFocus: 'both' | 'RP' | 'GA';
@@ -134,6 +136,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'p',
     symbol: 'p',
+    arpabet: 'P',
     voicing: 'Voiceless',
     place: 'Bilabial',
     manner: 'Plosive',
@@ -154,6 +157,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'b',
     symbol: 'b',
+    arpabet: 'B',
     voicing: 'Voiced',
     place: 'Bilabial',
     manner: 'Plosive',
@@ -174,6 +178,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 't',
     symbol: 't',
+    arpabet: 'T',
     voicing: 'Voiceless',
     place: 'Alveolar',
     manner: 'Plosive',
@@ -194,6 +199,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'd',
     symbol: 'd',
+    arpabet: 'D',
     voicing: 'Voiced',
     place: 'Alveolar',
     manner: 'Plosive',
@@ -214,6 +220,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'k',
     symbol: 'k',
+    arpabet: 'K',
     voicing: 'Voiceless',
     place: 'Velar',
     manner: 'Plosive',
@@ -234,6 +241,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'g',
     symbol: 'ɡ',
+    arpabet: 'G',
     voicing: 'Voiced',
     place: 'Velar',
     manner: 'Plosive',
@@ -256,6 +264,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'f',
     symbol: 'f',
+    arpabet: 'F',
     voicing: 'Voiceless',
     place: 'Labiodental',
     manner: 'Fricative',
@@ -276,6 +285,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'v',
     symbol: 'v',
+    arpabet: 'V',
     voicing: 'Voiced',
     place: 'Labiodental',
     manner: 'Fricative',
@@ -296,6 +306,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'theta',
     symbol: 'θ',
+    arpabet: 'TH',
     voicing: 'Voiceless',
     place: 'Dental',
     manner: 'Fricative',
@@ -316,6 +327,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'eth',
     symbol: 'ð',
+    arpabet: 'DH',
     voicing: 'Voiced',
     place: 'Dental',
     manner: 'Fricative',
@@ -336,6 +348,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 's',
     symbol: 's',
+    arpabet: 'S',
     voicing: 'Voiceless',
     place: 'Alveolar',
     manner: 'Fricative',
@@ -356,6 +369,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'z',
     symbol: 'z',
+    arpabet: 'Z',
     voicing: 'Voiced',
     place: 'Alveolar',
     manner: 'Fricative',
@@ -376,6 +390,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'esh',
     symbol: 'ʃ',
+    arpabet: 'SH',
     voicing: 'Voiceless',
     place: 'Post-alveolar',
     manner: 'Fricative',
@@ -396,6 +411,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'ezh',
     symbol: 'ʒ',
+    arpabet: 'ZH',
     voicing: 'Voiced',
     place: 'Post-alveolar',
     manner: 'Fricative',
@@ -416,6 +432,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'h',
     symbol: 'h',
+    arpabet: 'HH',
     voicing: 'Voiceless',
     place: 'Glottal',
     manner: 'Fricative',
@@ -438,6 +455,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'tsh',
     symbol: 'tʃ',
+    arpabet: 'CH',
     voicing: 'Voiceless',
     place: 'Post-alveolar',
     manner: 'Affricate',
@@ -458,6 +476,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'dzh',
     symbol: 'dʒ',
+    arpabet: 'JH',
     voicing: 'Voiced',
     place: 'Post-alveolar',
     manner: 'Affricate',
@@ -480,6 +499,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'm',
     symbol: 'm',
+    arpabet: 'M',
     voicing: 'Voiced',
     place: 'Bilabial',
     manner: 'Nasal',
@@ -500,6 +520,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'n',
     symbol: 'n',
+    arpabet: 'N',
     voicing: 'Voiced',
     place: 'Alveolar',
     manner: 'Nasal',
@@ -520,6 +541,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'eng',
     symbol: 'ŋ',
+    arpabet: 'NG',
     voicing: 'Voiced',
     place: 'Velar',
     manner: 'Nasal',
@@ -542,6 +564,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'l',
     symbol: 'l',
+    arpabet: 'L',
     voicing: 'Voiced',
     place: 'Alveolar',
     manner: 'Lateral Approximant',
@@ -564,6 +587,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'w',
     symbol: 'w',
+    arpabet: 'W',
     voicing: 'Voiced',
     place: 'Bilabial',
     manner: 'Approximant',
@@ -585,6 +609,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'r',
     symbol: 'ɹ',
+    arpabet: 'R',
     voicing: 'Voiced',
     place: 'Alveolar',
     manner: 'Approximant',
@@ -606,6 +631,7 @@ export const CONSONANTS: ConsonantPhoneme[] = [
   {
     id: 'j',
     symbol: 'j',
+    arpabet: 'Y',
     voicing: 'Voiced',
     place: 'Palatal',
     manner: 'Approximant',
@@ -632,6 +658,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'iː',
     rpSymbol: 'iː',
     gaSymbol: 'i',
+    arpabetGa: 'IY',
     category: 'monophthong',
     accentFocus: 'both',
     lexicalSet: 'FLEECE',
@@ -655,6 +682,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɪ',
     rpSymbol: 'ɪ',
     gaSymbol: 'ɪ',
+    arpabetGa: 'IH',
     category: 'monophthong',
     accentFocus: 'both',
     lexicalSet: 'KIT',
@@ -678,6 +706,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'e',
     rpSymbol: 'e',
     gaSymbol: 'ɛ',
+    arpabetGa: 'EH',
     category: 'monophthong',
     accentFocus: 'both',
     lexicalSet: 'DRESS',
@@ -701,6 +730,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'æ',
     rpSymbol: 'æ',
     gaSymbol: 'æ',
+    arpabetGa: 'AE',
     category: 'monophthong',
     accentFocus: 'both',
     lexicalSet: 'TRAP',
@@ -724,6 +754,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ə',
     rpSymbol: 'ə',
     gaSymbol: 'ə',
+    arpabetGa: 'AH',
     category: 'monophthong',
     accentFocus: 'both',
     lexicalSet: 'commA / About',
@@ -747,6 +778,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɜː',
     rpSymbol: 'ɜː',
     gaSymbol: 'ɝ',
+    arpabetGa: 'ER',
     category: 'monophthong',
     accentFocus: 'RP',
     lexicalSet: 'NURSE',
@@ -770,6 +802,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ʌ',
     rpSymbol: 'ʌ',
     gaSymbol: 'ʌ',
+    arpabetGa: 'AH',
     category: 'monophthong',
     accentFocus: 'both',
     lexicalSet: 'STRUT',
@@ -793,6 +826,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'uː',
     rpSymbol: 'uː',
     gaSymbol: 'u',
+    arpabetGa: 'UW',
     category: 'monophthong',
     accentFocus: 'both',
     lexicalSet: 'GOOSE',
@@ -816,6 +850,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ʊ',
     rpSymbol: 'ʊ',
     gaSymbol: 'ʊ',
+    arpabetGa: 'UH',
     category: 'monophthong',
     accentFocus: 'both',
     lexicalSet: 'FOOT',
@@ -839,6 +874,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɔː',
     rpSymbol: 'ɔː',
     gaSymbol: 'ɔ',
+    arpabetGa: 'AO',
     category: 'monophthong',
     accentFocus: 'both',
     lexicalSet: 'THOUGHT / CLOTH',
@@ -862,6 +898,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɒ',
     rpSymbol: 'ɒ',
     gaSymbol: 'ɑ',
+    arpabetGa: 'AA',
     category: 'monophthong',
     accentFocus: 'RP',
     lexicalSet: 'LOT',
@@ -885,6 +922,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɑː',
     rpSymbol: 'ɑː',
     gaSymbol: 'ɑ',
+    arpabetGa: 'AA',
     category: 'monophthong',
     accentFocus: 'both',
     lexicalSet: 'PALM / START / BATH',
@@ -910,6 +948,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'eɪ',
     rpSymbol: 'eɪ',
     gaSymbol: 'eɪ',
+    arpabetGa: 'EY',
     category: 'diphthong',
     diphthongType: 'Closing',
     accentFocus: 'both',
@@ -936,6 +975,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'aɪ',
     rpSymbol: 'aɪ',
     gaSymbol: 'aɪ',
+    arpabetGa: 'AY',
     category: 'diphthong',
     diphthongType: 'Closing',
     accentFocus: 'both',
@@ -962,6 +1002,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɔɪ',
     rpSymbol: 'ɔɪ',
     gaSymbol: 'ɔɪ',
+    arpabetGa: 'OY',
     category: 'diphthong',
     diphthongType: 'Closing',
     accentFocus: 'both',
@@ -988,6 +1029,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'əʊ',
     rpSymbol: 'əʊ',
     gaSymbol: 'oʊ',
+    arpabetGa: 'OW',
     category: 'diphthong',
     diphthongType: 'Closing',
     accentFocus: 'both',
@@ -1014,6 +1056,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'aʊ',
     rpSymbol: 'aʊ',
     gaSymbol: 'aʊ',
+    arpabetGa: 'AW',
     category: 'diphthong',
     diphthongType: 'Closing',
     accentFocus: 'both',
@@ -1042,6 +1085,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɪə',
     rpSymbol: 'ɪə',
     gaSymbol: 'ɪɹ',
+    arpabetGa: 'IH R',
     category: 'diphthong',
     diphthongType: 'Centering',
     accentFocus: 'RP',
@@ -1068,6 +1112,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'eə',
     rpSymbol: 'eə',
     gaSymbol: 'ɛɹ',
+    arpabetGa: 'EH R',
     category: 'diphthong',
     diphthongType: 'Centering',
     accentFocus: 'RP',
@@ -1094,6 +1139,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ʊə',
     rpSymbol: 'ʊə',
     gaSymbol: 'ʊɹ',
+    arpabetGa: 'UH R',
     category: 'diphthong',
     diphthongType: 'Centering',
     accentFocus: 'RP',
@@ -1122,6 +1168,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɝ',
     rpSymbol: 'ɜː',
     gaSymbol: 'ɝ',
+    arpabetGa: 'ER',
     category: 'r-colored',
     accentFocus: 'GA',
     lexicalSet: 'NURSE (GA Rhotic)',
@@ -1145,6 +1192,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɚ',
     rpSymbol: 'ə',
     gaSymbol: 'ɚ',
+    arpabetGa: 'ER',
     category: 'r-colored',
     accentFocus: 'GA',
     lexicalSet: 'lettER (GA Rhotic)',
@@ -1168,6 +1216,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɑɹ',
     rpSymbol: 'ɑː',
     gaSymbol: 'ɑɹ',
+    arpabetGa: 'AA R',
     category: 'r-colored',
     accentFocus: 'GA',
     lexicalSet: 'START (GA Rhotic)',
@@ -1191,6 +1240,7 @@ export const VOWELS: VowelPhoneme[] = [
     symbol: 'ɔɹ',
     rpSymbol: 'ɔː',
     gaSymbol: 'ɔɹ',
+    arpabetGa: 'AO R',
     category: 'r-colored',
     accentFocus: 'GA',
     lexicalSet: 'NORTH / FORCE (GA Rhotic)',
@@ -1863,6 +1913,221 @@ export const MINIMAL_PAIRS: MinimalPair[] = [
     itemA: { word: 'note', rp: '/nəʊt/', ga: '/noʊt/' },
     itemB: { word: 'not', rp: '/nɒt/', ga: '/nɑt/' },
   },
+  {
+    id: 'ten-den',
+    category: 'Consonant Contrast',
+    contrastTitle: 'Voiceless /t/ vs. Voiced /d/',
+    contrastFeature: 'Voicing & Voice Onset Time (Alveolar Plosives)',
+    explanation: '"ten" releases with aspiration [tʰ]; "den" engages vocal fold vibration immediately upon alveolar release.',
+    itemA: { word: 'ten', rp: '/ten/', ga: '/tɛn/' },
+    itemB: { word: 'den', rp: '/den/', ga: '/dɛn/' },
+  },
+  {
+    id: 'back-bag',
+    category: 'Consonant Contrast',
+    contrastTitle: 'Voiceless /k/ vs. Voiced /ɡ/',
+    contrastFeature: 'Voicing & Pre-fortis Clipping (Velar Codas)',
+    explanation: 'Both end in a velar stop, but the vowel /æ/ is noticeably longer before voiced /ɡ/ in "bag" than before voiceless /k/ in "back".',
+    itemA: { word: 'back', rp: '/bæk/', ga: '/bæk/' },
+    itemB: { word: 'bag', rp: '/bæɡ/', ga: '/bæɡ/' },
+  },
+  {
+    id: 'jeep-cheap',
+    category: 'Consonant Contrast',
+    contrastTitle: 'Voiced /dʒ/ vs. Voiceless /tʃ/',
+    contrastFeature: 'Voicing (Post-alveolar Affricates)',
+    explanation: '"jeep" voices through the stop-fricative release (/dʒ/); "cheap" is voiceless and aspirated (/tʃ/).',
+    itemA: { word: 'jeep', rp: '/dʒiːp/', ga: '/dʒip/' },
+    itemB: { word: 'cheap', rp: '/tʃiːp/', ga: '/tʃip/' },
+  },
+  {
+    id: 'thin-sin',
+    category: 'Consonant Contrast',
+    contrastTitle: 'Dental /θ/ vs. Alveolar Sibilant /s/',
+    contrastFeature: 'Place of Articulation & Sibilance',
+    explanation: '"thin" produces soft, non-sibilant dental friction (/θ/); "sin" channels a sharp alveolar hiss against the teeth (/s/).',
+    itemA: { word: 'thin', rp: '/θɪn/', ga: '/θɪn/' },
+    itemB: { word: 'sin', rp: '/sɪn/', ga: '/sɪn/' },
+  },
+  {
+    id: 'then-zen',
+    category: 'Consonant Contrast',
+    contrastTitle: 'Dental /ð/ vs. Alveolar Sibilant /z/',
+    contrastFeature: 'Place of Articulation & Sibilance',
+    explanation: '"then" uses gentle voiced dental friction (/ð/); "zen" produces a sharp voiced alveolar buzz (/z/).',
+    itemA: { word: 'then', rp: '/ðen/', ga: '/ðɛn/' },
+    itemB: { word: 'zen', rp: '/zen/', ga: '/zɛn/' },
+  },
+  {
+    id: 'west-vest',
+    category: 'Consonant Contrast',
+    contrastTitle: 'Labial-velar Approximant /w/ vs. Labiodental Fricative /v/',
+    contrastFeature: 'Manner & Place (Rounded Lips vs. Teeth-on-Lip)',
+    explanation: '"west" rounds both lips cleanly (/w/); "vest" touches upper teeth to the lower lip with friction (/v/).',
+    itemA: { word: 'west', rp: '/west/', ga: '/wɛst/' },
+    itemB: { word: 'vest', rp: '/vest/', ga: '/vɛst/' },
+  },
+  {
+    id: 'full-fool',
+    category: 'Vowel Contrast',
+    contrastTitle: 'FOOT /ʊ/ vs. GOOSE /uː ~ u/',
+    contrastFeature: 'Vowel Height, Tenseness & Duration',
+    explanation: '"full" uses lax, shorter /ʊ/; "fool" uses tense, higher, more rounded /uː/ (GA /u/).',
+    itemA: { word: 'full', rp: '/fʊl/', ga: '/fʊl/' },
+    itemB: { word: 'fool', rp: '/fuːl/', ga: '/ful/' },
+  },
+  {
+    id: 'bit-bait',
+    category: 'Vowel Contrast',
+    contrastTitle: 'KIT /ɪ/ vs. FACE /eɪ/',
+    contrastFeature: 'Monophthong vs. Closing Diphthong',
+    explanation: '"bit" stays on a steady lax /ɪ/; "bait" starts mid-front and glides upward to /ɪ/.',
+    itemA: { word: 'bit', rp: '/bɪt/', ga: '/bɪt/' },
+    itemB: { word: 'bait', rp: '/beɪt/', ga: '/beɪt/' },
+  },
+  {
+    id: 'boy-buy',
+    category: 'Vowel Contrast',
+    contrastTitle: 'CHOICE /ɔɪ/ vs. PRICE /aɪ/',
+    contrastFeature: 'Diphthong Onset (Rounded Back vs. Open Central)',
+    explanation: '"boy" begins rounded and back (/ɔ/); "buy" begins open and unrounded (/a/) before both glide toward /ɪ/.',
+    itemA: { word: 'boy', rp: '/bɔɪ/', ga: '/bɔɪ/' },
+    itemB: { word: 'buy', rp: '/baɪ/', ga: '/baɪ/' },
+  },
+];
+
+export interface AllophoneRule {
+  id: string;
+  title: string;
+  summary: string;
+}
+
+export interface RpGaDifferenceRow {
+  feature: string;
+  rp: string;
+  ga: string;
+}
+
+export interface WellsLexicalSetEntry {
+  set: string;
+  rpIpa: string;
+  rpType: string;
+  gaIpa: string;
+  gaType: string;
+  arpabetGa: string;
+  examples: string[];
+  notes?: string;
+}
+
+export const PHONEME_INVENTORY_STATS = {
+  RP: {
+    consonants: 24,
+    monophthongs: 12,
+    diphthongs: 8,
+    total: 44,
+    summary: '24 consonants · 12 monophthongs · 8 diphthongs',
+  },
+  GA: {
+    consonants: 24,
+    monophthongs: 10,
+    rColoured: 2,
+    diphthongs: 5,
+    totalWithoutRSequences: 41,
+    summary: '24 consonants · 10 monophthongs · 2 r-coloured · 5 diphthongs (+ 5 V+r sequences)',
+    note: 'With the cot–caught merger, /ɔ/ merges into /ɑ/ (9 monophthongs).',
+  },
+  optionalVoicelessWh: {
+    symbol: 'ʍ',
+    label: 'Voiceless Labial-velar Approximant',
+    examples: ['which', 'whale'],
+    note: 'Optional in conservative/Scottish/some GA speakers distinguishing "which" from "witch"; not a standard phoneme in modern RP or general GA.',
+  },
+};
+
+export const ALLOPHONES_AND_RULES: AllophoneRule[] = [
+  {
+    id: 'aspiration',
+    title: 'Aspiration [pʰ tʰ kʰ]',
+    summary: 'Voiceless plosives /p, t, k/ are aspirated at the start of stressed syllables ("pen, top, cat"), and unaspirated after /s/ ("spin, stop, sky") in both RP and GA.',
+  },
+  {
+    id: 'flapping',
+    title: 'Alveolar Flapping [ɾ] (GA)',
+    summary: 'In GA, /t/ and /d/ between vowels when the second is unstressed become a voiced alveolar tap [ɾ] ("butter" [ˈbʌɾɚ], "ladder" [ˈlæɾɚ]); RP preserves [t].',
+  },
+  {
+    id: 'glottal_stop',
+    title: 'Glottal Reinforcement / Replacement [ʔ]',
+    summary: '[ʔ] for /t/ before consonants and word-finally is widespread in modern RP ("butter" often [ˈbʌʔə]); in GA it appears mainly before syllabic /n̩/ ("button" [ˈbʌʔn̩]).',
+  },
+  {
+    id: 'l_darkening',
+    title: 'Clear [l] vs. Dark [ɫ]',
+    summary: 'RP uses clear [l] before vowels and velarized dark [ɫ] in codas ("milk, bottle"); dark [ɫ] is stronger and more general across positions in GA.',
+  },
+  {
+    id: 'yod_dropping',
+    title: 'Yod-Dropping (/j/)',
+    summary: 'GA drops /j/ after alveolar consonants /t, d, n, s, z, θ, l/ ("tune" /tun/, "new" /nu/), whereas RP retains /j/ (/tjuːn/, /njuː/).',
+  },
+  {
+    id: 'linking_r',
+    title: 'Linking & Intrusive /r/ (RP)',
+    summary: 'In non-rhotic RP, linking /r/ surfaces before a following vowel ("far away" /fɑːr əˈweɪ/), and intrusive /r/ can appear between vowels ("the idea-r-of"). Not needed in rhotic GA.',
+  },
+  {
+    id: 'syllabic_consonants',
+    title: 'Syllabic Consonants [l̩ n̩ m̩]',
+    summary: '/l, n, m/ can form the nucleus of an unstressed syllable after a consonant in both accents ("bottle" [ˈbɒtl̩] / [ˈbɑɾl̩], "button" [ˈbʌtn̩]).',
+  },
+  {
+    id: 'pre_fortis_clipping',
+    title: 'Pre-Fortis Clipping (Vowel Length)',
+    summary: 'Vowels are phonetically longer before voiced codas than before voiceless codas ("bead" vs. "beat", "bag" vs. "back") in both RP and GA.',
+  },
+];
+
+export const KEY_RP_GA_DIFFERENCES: RpGaDifferenceRow[] = [
+  { feature: 'Rhoticity', rp: 'Non-rhotic: car /kɑː/', ga: 'Rhotic: car /kɑɹ/' },
+  { feature: 'BATH vowel', rp: '/ɑː/ (bath /bɑːθ/)', ga: '/æ/ (bath /bæθ/)' },
+  { feature: 'LOT vowel', rp: '/ɒ/ (hot /hɒt/)', ga: '/ɑ/ (hot /hɑt/)' },
+  { feature: 'GOAT vowel', rp: '/əʊ/', ga: '/oʊ/' },
+  { feature: 'DRESS vowel', rp: '/e/', ga: '/ɛ/' },
+  { feature: 'NURSE vowel', rp: '/ɜː/', ga: '/ɝ/ (r-coloured)' },
+  { feature: 'Intervocalic /t/', rp: '[t] (water /ˈwɔːtə/)', ga: 'Flap [ɾ] (water /ˈwɔɾɚ/)' },
+  { feature: 'Yod after alveolars', rp: 'Kept (student /ˈstjuːdənt/)', ga: 'Dropped (student /ˈstudənt/)' },
+  { feature: 'Centring diphthongs', rp: '/ɪə eə ʊə/', ga: 'Vowel + /r/: /ɪɹ ɛɹ ʊɹ/' },
+  { feature: 'Length marker', rp: 'Long vowels marked with ː', ga: 'Length not phonemic; usually unmarked' },
+];
+
+export const WELLS_LEXICAL_SETS: WellsLexicalSetEntry[] = [
+  { set: 'KIT', rpIpa: 'ɪ', rpType: 'short', gaIpa: 'ɪ', gaType: 'short', arpabetGa: 'IH', examples: ['sit', 'bit', 'kid'] },
+  { set: 'DRESS', rpIpa: 'e', rpType: 'short', gaIpa: 'ɛ', gaType: 'short', arpabetGa: 'EH', examples: ['bed', 'head', 'men'] },
+  { set: 'TRAP', rpIpa: 'æ', rpType: 'short', gaIpa: 'æ', gaType: 'short', arpabetGa: 'AE', examples: ['cat', 'man', 'back'] },
+  { set: 'LOT', rpIpa: 'ɒ', rpType: 'short', gaIpa: 'ɑ', gaType: 'long', arpabetGa: 'AA', examples: ['hot', 'stop', 'box'] },
+  { set: 'STRUT', rpIpa: 'ʌ', rpType: 'short', gaIpa: 'ʌ', gaType: 'short', arpabetGa: 'AH', examples: ['cup', 'luck', 'bus'] },
+  { set: 'FOOT', rpIpa: 'ʊ', rpType: 'short', gaIpa: 'ʊ', gaType: 'short', arpabetGa: 'UH', examples: ['put', 'book', 'good'] },
+  { set: 'BATH', rpIpa: 'ɑː', rpType: 'long', gaIpa: 'æ', gaType: 'short', arpabetGa: 'AE', examples: ['bath', 'dance', 'ask'], notes: 'Key RP/GA split: RP /ɑː/, GA /æ/.' },
+  { set: 'CLOTH', rpIpa: 'ɒ', rpType: 'short', gaIpa: 'ɔ', gaType: 'long', arpabetGa: 'AO', examples: ['off', 'cloth', 'lost'], notes: 'Many GA speakers merge with /ɑ/.' },
+  { set: 'NURSE', rpIpa: 'ɜː', rpType: 'long', gaIpa: 'ɝ', gaType: 'r-coloured', arpabetGa: 'ER', examples: ['bird', 'word', 'turn'] },
+  { set: 'FLEECE', rpIpa: 'iː', rpType: 'long', gaIpa: 'i', gaType: 'long', arpabetGa: 'IY', examples: ['see', 'team', 'key'] },
+  { set: 'FACE', rpIpa: 'eɪ', rpType: 'diphthong', gaIpa: 'eɪ', gaType: 'diphthong', arpabetGa: 'EY', examples: ['day', 'make', 'rain'] },
+  { set: 'PALM', rpIpa: 'ɑː', rpType: 'long', gaIpa: 'ɑ', gaType: 'long', arpabetGa: 'AA', examples: ['father', 'calm', 'spa'] },
+  { set: 'THOUGHT', rpIpa: 'ɔː', rpType: 'long', gaIpa: 'ɔ', gaType: 'long', arpabetGa: 'AO', examples: ['saw', 'caught', 'talk'], notes: 'Merges with /ɑ/ for many GA speakers.' },
+  { set: 'GOAT', rpIpa: 'əʊ', rpType: 'diphthong', gaIpa: 'oʊ', gaType: 'diphthong', arpabetGa: 'OW', examples: ['go', 'home', 'road'] },
+  { set: 'GOOSE', rpIpa: 'uː', rpType: 'long', gaIpa: 'u', gaType: 'long', arpabetGa: 'UW', examples: ['too', 'blue', 'food'] },
+  { set: 'PRICE', rpIpa: 'aɪ', rpType: 'diphthong', gaIpa: 'aɪ', gaType: 'diphthong', arpabetGa: 'AY', examples: ['my', 'time', 'high'] },
+  { set: 'CHOICE', rpIpa: 'ɔɪ', rpType: 'diphthong', gaIpa: 'ɔɪ', gaType: 'diphthong', arpabetGa: 'OY', examples: ['boy', 'coin', 'voice'] },
+  { set: 'MOUTH', rpIpa: 'aʊ', rpType: 'diphthong', gaIpa: 'aʊ', gaType: 'diphthong', arpabetGa: 'AW', examples: ['now', 'house', 'cow'] },
+  { set: 'NEAR', rpIpa: 'ɪə', rpType: 'centring diphthong', gaIpa: 'ɪr', gaType: 'vowel + r', arpabetGa: 'IH R', examples: ['here', 'ear', 'beer'], notes: 'Modern RP often realises /ɪə/ as [ɪː].' },
+  { set: 'SQUARE', rpIpa: 'eə', rpType: 'centring diphthong', gaIpa: 'ɛr', gaType: 'vowel + r', arpabetGa: 'EH R', examples: ['hair', 'care', 'there'], notes: 'Modern RP often realises /eə/ as [ɛː].' },
+  { set: 'START', rpIpa: 'ɑː', rpType: 'long', gaIpa: 'ɑr', gaType: 'vowel + r', arpabetGa: 'AA R', examples: ['car', 'start', 'heart'] },
+  { set: 'NORTH', rpIpa: 'ɔː', rpType: 'long', gaIpa: 'ɔr', gaType: 'vowel + r', arpabetGa: 'AO R', examples: ['for', 'horse', 'war'] },
+  { set: 'FORCE', rpIpa: 'ɔː', rpType: 'long', gaIpa: 'ɔr', gaType: 'vowel + r', arpabetGa: 'AO R', examples: ['four', 'door', 'more'], notes: 'NORTH–FORCE merger is standard in both accents.' },
+  { set: 'CURE', rpIpa: 'ʊə', rpType: 'centring diphthong', gaIpa: 'ʊr', gaType: 'vowel + r', arpabetGa: 'UH R', examples: ['pure', 'tour', 'cure'], notes: 'Modern RP often uses /ɔː/ (e.g. "sure").' },
+  { set: 'happY', rpIpa: 'i', rpType: 'short unstressed', gaIpa: 'i', gaType: 'short unstressed', arpabetGa: 'IY', examples: ['happy', 'city', 'very'], notes: 'Unstressed word-final -y.' },
+  { set: 'lettER', rpIpa: 'ə', rpType: 'schwa', gaIpa: 'ɚ', gaType: 'r-coloured schwa', arpabetGa: 'ER', examples: ['better', 'teacher', 'doctor'] },
+  { set: 'commA', rpIpa: 'ə', rpType: 'schwa', gaIpa: 'ə', gaType: 'schwa', arpabetGa: 'AH', examples: ['about', 'sofa', 'banana'] },
 ];
 
 export interface IpaKeyGroup {

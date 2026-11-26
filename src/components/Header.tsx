@@ -33,6 +33,7 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
     rate,
     toggleRate,
     selectedVoiceName,
+    audioSource,
     isSpeechSupported,
     isHeaderHidden,
     showHeader,
@@ -121,11 +122,13 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
             {/* Voice Badge (desktop) */}
             <div
               className="hidden items-center gap-1.5 rounded-xl border border-[#e7e5e4] bg-[#fbf9f5] px-2.5 py-2 text-[11px] text-[#57534e] xl:inline-flex"
-              title={isSpeechSupported ? `Active TTS Voice: ${selectedVoiceName}` : 'Browser Speech Synthesis unavailable'}
+              title={isSpeechSupported ? `Audio Engine: ${selectedVoiceName}` : 'Audio playback unavailable'}
             >
               <Volume2 className="h-3.5 w-3.5 text-[#d97706]" />
-              <span className="max-w-[140px] truncate">
-                {isSpeechSupported ? (accent === 'RP' ? 'en-GB' : 'en-US') : 'No TTS'}
+              <span className="max-w-[160px] truncate">
+                {isSpeechSupported
+                  ? `${accent === 'RP' ? 'UK' : 'US'} · ${audioSource === 'studio' ? 'Studio Audio' : 'Browser TTS'}`
+                  : 'No Audio'}
               </span>
             </div>
           </div>

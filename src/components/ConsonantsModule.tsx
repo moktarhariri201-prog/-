@@ -3,8 +3,10 @@
 import React, { useMemo, useState } from 'react';
 import { Info, Layers, Mic, Wind, Sparkles } from 'lucide-react';
 import {
+  ALLOPHONES_AND_RULES,
   CONSONANTS,
   MANNERS_OF_ARTICULATION,
+  PHONEME_INVENTORY_STATS,
   PLACES_OF_ARTICULATION,
   type ConsonantPhoneme,
   type MannerOfArticulation,
@@ -202,15 +204,20 @@ export function ConsonantsModule() {
                   </span>
                 </div>
                 <div>
-                  <span
-                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                      selectedConsonant.voicing === 'Voiceless'
-                        ? 'bg-[#e7e5e4] text-[#44403c]'
-                        : 'bg-[#d97706]/15 text-[#b45309]'
-                    }`}
-                  >
-                    {selectedConsonant.voicing}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        selectedConsonant.voicing === 'Voiceless'
+                          ? 'bg-[#e7e5e4] text-[#44403c]'
+                          : 'bg-[#d97706]/15 text-[#b45309]'
+                      }`}
+                    >
+                      {selectedConsonant.voicing}
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-[#e7e5e4] bg-[#fbf9f5] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#57534e]">
+                      ARPAbet: {selectedConsonant.arpabet}
+                    </span>
+                  </div>
                   <h3 className="mt-1.5 font-serif text-lg font-semibold leading-snug text-[#1c1917]">
                     {selectedConsonant.label}
                   </h3>
@@ -354,6 +361,56 @@ export function ConsonantsModule() {
           </div>
         </aside>
       </div>
+
+      {/* Phoneme Inventory & Allophonic Rules Reference */}
+      <section className="rounded-2xl border border-[#e7e5e4] bg-[#f5f2eb] p-5 shadow-xs sm:p-6">
+        <div className="flex flex-col gap-3 border-b border-[#e7e5e4] pb-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h3 className="font-serif text-lg font-semibold text-[#1c1917]">
+              English Phoneme Inventory &amp; Core Allophonic Rules
+            </h3>
+            <p className="mt-0.5 text-xs text-[#57534e]">
+              Broad inventory totals and key contextual realization rules across British (RP) and General American (GA).
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            <span className="rounded-xl border border-[#e7e5e4] bg-[#fbf9f5] px-3 py-1.5 font-medium text-[#1c1917]">
+              <strong className="text-[#b45309]">RP ({PHONEME_INVENTORY_STATS.RP.total}):</strong>{' '}
+              {PHONEME_INVENTORY_STATS.RP.summary}
+            </span>
+            <span className="rounded-xl border border-[#e7e5e4] bg-[#fbf9f5] px-3 py-1.5 font-medium text-[#1c1917]">
+              <strong className="text-[#b45309]">GA ({PHONEME_INVENTORY_STATS.GA.totalWithoutRSequences}):</strong>{' '}
+              {PHONEME_INVENTORY_STATS.GA.summary}
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+          {ALLOPHONES_AND_RULES.map((rule) => (
+            <div
+              key={rule.id}
+              className="rounded-xl border border-[#e7e5e4] bg-[#fbf9f5] p-3.5"
+            >
+              <h4 className="text-xs font-semibold text-[#1c1917]">{rule.title}</h4>
+              <p className="mt-1 text-xs leading-relaxed text-[#57534e]">{rule.summary}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#d97706]/25 bg-[#fffbeb]/70 px-4 py-2.5 text-xs text-[#57534e]">
+          <div>
+            <strong className="text-[#1c1917]">
+              Marginal Consonant <span className="ipa-font text-[#b45309]">/{PHONEME_INVENTORY_STATS.optionalVoicelessWh.symbol}/</span> ({PHONEME_INVENTORY_STATS.optionalVoicelessWh.label}):
+            </strong>{' '}
+            {PHONEME_INVENTORY_STATS.optionalVoicelessWh.note}
+          </div>
+          <div className="flex items-center gap-1.5">
+            {PHONEME_INVENTORY_STATS.optionalVoicelessWh.examples.map((w) => (
+              <AudioButton key={w} text={w} speechId={`wh-${w}`} label={w} size="sm" />
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
