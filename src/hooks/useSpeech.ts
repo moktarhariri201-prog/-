@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { Accent, SpeechRate } from '@/data/phoneticsData';
+import { CUSTOM_WORD_AUDIO_MANIFEST } from '@/data/customAudioManifest';
+
+export type AudioSourceKind = 'phoneme' | 'custom' | 'studio' | 'browser';
 
 interface SpeakOptions {
   accent?: Accent;
@@ -25,12 +28,96 @@ interface DictionaryApiEntry {
   phonetics?: DictionaryPhoneticEntry[];
 }
 
+type CustomAudioBucket = Record<string, Partial<Record<'RP' | 'GA' | 'SHARED', string>>>;
+
+interface CustomAudioRegistry {
+  words: CustomAudioBucket;
+  phonemes: CustomAudioBucket;
+}
+
 const audioLookupCache = new Map<string, Promise<CachedWordAudio>>();
+let customRegistryPromise: Promise<CustomAudioRegistry> | null = null;
+let customRegistryCache: CustomAudioRegistry | null = null;
+
+async function fetchCustomAudioRegistry(): Promise<CustomAudioRegistry> {
+  if (customRegistryCache) return customRegistryCache;
+  if (customRegistryPromise) return customRegistryPromise;
+
+  customRegistryPromise = (async (): Promise<CustomAudioRegistry> => {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2500);
+      const res = await fetch('/api/audio-assets', {
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+
+      if (!res.ok) {
+        return { words: {}, phonemes: {} };
+      }
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        words?: CustomAudioBucket;
+        phonemes?: CustomAudioBucket;
+      };
+
+      const registry: CustomAudioRegistry = {
+        words: data.words ?? {},
+        phonemes: data.phonemes ?? {},
+      };
+      customRegistryCache = registry;
+      return registry;
+    } catch {
+      return { words: {}, phonemes: {} };
+    }
+  })();
+
+  return customRegistryPromise;
+}
+
+function resolveCustomWordUrl(
+  wordKey: string,
+  accent: Accent,
+  registry: CustomAudioRegistry | null
+): string | undefined {
+  const fromDb = registry?.words[wordKey];
+  if (fromDb) {
+    const url = accent === 'RP' ? fromDb.RP ?? fromDb.SHARED : fromDb.GA ?? fromDb.SHARED;
+    if (url) return url;
+  }
+
+  const fromManifest = CUSTOM_WORD_AUDIO_MANIFEST[wordKey];
+  if (fromManifest) {
+    return accent === 'RP' ? fromManifest.RP : fromManifest.GA;
+  }
+
+  return undefined;
+}
+
+function resolveCustomPhonemeUrl(
+  fallbackUrl: string,
+  accent: Accent,
+  registry: CustomAudioRegistry | null
+): string {
+  if (!registry) return fallbackUrl;
+  const baseName = fallbackUrl.split('/').pop()?.replace(/\.[^.]+$/, '').toLowerCase();
+  if (!baseName) return fallbackUrl;
+
+  const entry = registry.phonemes[baseName];
+  if (!entry) return fallbackUrl;
+
+  return (accent === 'RP' ? entry.RP : entry.GA) ?? entry.SHARED ?? fallbackUrl;
+}
 
 function normalizeSpokenWord(raw: string, accent: Accent): string {
   let cleaned = raw.trim();
   if (cleaned.includes('/')) {
-    const parts = cleaned.split('/').map((p) => p.trim()).filter(Boolean);
+    const parts = cleaned
+      .split('/')
+      .map((p) => p.trim())
+      .filter(Boolean);
     if (parts.length >= 2) {
       cleaned = accent === 'RP' ? parts[0] : parts[1];
     }
@@ -39,7 +126,9 @@ function normalizeSpokenWord(raw: string, accent: Accent): string {
   return cleaned;
 }
 
-function classifyAudioUrl(rawUrl: string): { kind: 'rp' | 'ga' | 'neutral' | 'other'; url: string } | null {
+function classifyAudioUrl(
+  rawUrl: string
+): { kind: 'rp' | 'ga' | 'neutral' | 'other'; url: string } | null {
   const trimmed = rawUrl.trim();
   if (!trimmed) return null;
 
@@ -153,11 +242,17 @@ export function useSpeech(defaultAccent: Accent = 'RP', defaultRate: SpeechRate 
   const isSynthSupported = useSyncExternalStore(emptySubscribe, getSynthSupported, () => false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [audioSource, setAudioSource] = useState<'phoneme' | 'studio' | 'browser'>('phoneme');
+  const [audioSource, setAudioSource] = useState<AudioSourceKind>('phoneme');
 
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const requestSeqRef = useRef(0);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    // Pre-warm custom audio registry in the background without blocking first paint
+    fetchCustomAudioRegistry().catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!isSynthSupported) {
@@ -271,6 +366,53 @@ export function useSpeech(defaultAccent: Accent = 'RP', defaultRate: SpeechRate 
     [voices]
   );
 
+  const playAudioUrl = useCallback(
+    async (
+      url: string,
+      rate: SpeechRate,
+      speechId: string,
+      source: Exclude<AudioSourceKind, 'browser'>,
+      seq: number,
+      onFallback: () => void
+    ): Promise<boolean> => {
+      if (typeof window === 'undefined' || !('Audio' in window)) return false;
+
+      try {
+        const audio = new Audio(url);
+        audio.playbackRate = rate;
+        if ('preservesPitch' in audio) {
+          audio.preservesPitch = true;
+        }
+
+        audio.onended = () => {
+          if (requestSeqRef.current === seq) {
+            setIsSpeaking(false);
+            setActiveId(null);
+            audioRef.current = null;
+          }
+        };
+
+        audio.onerror = () => {
+          if (requestSeqRef.current === seq) {
+            audioRef.current = null;
+            onFallback();
+          }
+        };
+
+        audioRef.current = audio;
+        setAudioSource(source);
+        await audio.play();
+        return true;
+      } catch {
+        if (requestSeqRef.current === seq) {
+          audioRef.current = null;
+        }
+        return false;
+      }
+    },
+    []
+  );
+
   const speak = useCallback(
     async (rawText: string, options?: SpeakOptions) => {
       if (typeof window === 'undefined') return;
@@ -284,7 +426,6 @@ export function useSpeech(defaultAccent: Accent = 'RP', defaultRate: SpeechRate 
       const seq = requestSeqRef.current + 1;
       requestSeqRef.current = seq;
 
-      // Stop any active audio or speech synthesis
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current = null;
@@ -296,88 +437,62 @@ export function useSpeech(defaultAccent: Accent = 'RP', defaultRate: SpeechRate 
       setIsSpeaking(true);
       setActiveId(speechId);
 
-      // Direct local phoneme WAV playback when an audioUrl is supplied
-      if (options?.audioUrl && 'Audio' in window) {
-        try {
-          const localAudio = new Audio(options.audioUrl);
-          localAudio.playbackRate = rate;
-          if ('preservesPitch' in localAudio) {
-            localAudio.preservesPitch = true;
-          }
-
-          localAudio.onended = () => {
-            if (requestSeqRef.current === seq) {
-              setIsSpeaking(false);
-              setActiveId(null);
-              audioRef.current = null;
-            }
-          };
-
-          localAudio.onerror = () => {
-            if (requestSeqRef.current === seq) {
-              audioRef.current = null;
-              speakWithBrowserTts(cleanText, accent, rate, speechId, seq);
-            }
-          };
-
-          audioRef.current = localAudio;
-          setAudioSource('phoneme');
-          await localAudio.play();
-          return;
-        } catch {
-          if (requestSeqRef.current !== seq) return;
-          audioRef.current = null;
-        }
+      // 0. Isolated phoneme audio (local WAV or Neon custom override)
+      if (options?.audioUrl) {
+        const phonemeUrl = resolveCustomPhonemeUrl(
+          options.audioUrl,
+          accent,
+          customRegistryCache
+        );
+        const started = await playAudioUrl(
+          phonemeUrl,
+          rate,
+          speechId,
+          'phoneme',
+          seq,
+          () => speakWithBrowserTts(cleanText, accent, rate, speechId, seq)
+        );
+        if (started || requestSeqRef.current !== seq) return;
       }
 
-      // Single-word lookup via Free Dictionary API (human studio RP/GA MP3 recordings)
+      // Single-word triple-tier playback:
+      // 1) Custom studio recording (local manifest / Neon custom_audio_assets)
+      // 2) Free Dictionary API
+      // 3) Browser Web Speech API
       const isSingleWord = /^[a-zA-Z'-]+$/.test(cleanText);
       if (isSingleWord && 'Audio' in window) {
+        const wordKey = cleanText.toLowerCase();
+        const immediateCustomUrl = resolveCustomWordUrl(wordKey, accent, customRegistryCache);
+        const registry = immediateCustomUrl ? customRegistryCache : await fetchCustomAudioRegistry();
+        if (requestSeqRef.current !== seq) return;
+
+        const customUrl = immediateCustomUrl ?? resolveCustomWordUrl(wordKey, accent, registry);
+        if (customUrl) {
+          const started = await playAudioUrl(customUrl, rate, speechId, 'custom', seq, () => {
+            speakWithBrowserTts(cleanText, accent, rate, speechId, seq);
+          });
+          if (started || requestSeqRef.current !== seq) return;
+        }
+
         const audioMap = await fetchDictionaryAudio(cleanText);
         if (requestSeqRef.current !== seq) return;
 
-        const targetUrl =
+        const dictUrl =
           accent === 'RP'
             ? audioMap.rp ?? audioMap.neutral
             : audioMap.ga ?? audioMap.neutral;
 
-        if (targetUrl) {
-          try {
-            const audio = new Audio(targetUrl);
-            audio.playbackRate = rate;
-            if ('preservesPitch' in audio) {
-              audio.preservesPitch = true;
-            }
-
-            audio.onended = () => {
-              if (requestSeqRef.current === seq) {
-                setIsSpeaking(false);
-                setActiveId(null);
-                audioRef.current = null;
-              }
-            };
-
-            audio.onerror = () => {
-              if (requestSeqRef.current === seq) {
-                audioRef.current = null;
-                speakWithBrowserTts(cleanText, accent, rate, speechId, seq);
-              }
-            };
-
-            audioRef.current = audio;
-            setAudioSource('studio');
-            await audio.play();
-            return;
-          } catch {
-            if (requestSeqRef.current !== seq) return;
-            audioRef.current = null;
-          }
+        if (dictUrl) {
+          const started = await playAudioUrl(dictUrl, rate, speechId, 'studio', seq, () => {
+            speakWithBrowserTts(cleanText, accent, rate, speechId, seq);
+          });
+          if (started || requestSeqRef.current !== seq) return;
         }
       }
 
       speakWithBrowserTts(cleanText, accent, rate, speechId, seq);
     },
-    [defaultAccent, defaultRate, speakWithBrowserTts]
+    [defaultAccent, defaultRate, playAudioUrl, speakWithBrowserTts]
   );
 
   const selectedRpVoice = pickBestVoice(voices, 'RP');
@@ -393,11 +508,13 @@ export function useSpeech(defaultAccent: Accent = 'RP', defaultRate: SpeechRate 
     voicesCount: voices.length,
     selectedVoiceName:
       audioSource === 'phoneme'
-        ? `Phoneme WAV (${defaultAccent === 'RP' ? 'UK RP' : 'US GA'})`
-        : audioSource === 'studio'
-          ? `Dictionary Studio (${defaultAccent === 'RP' ? 'UK RP' : 'US GA'})`
-          : defaultAccent === 'RP'
-            ? selectedRpVoice?.name ?? 'en-GB (System Fallback)'
-            : selectedGaVoice?.name ?? 'en-US (System Fallback)',
+        ? `Phoneme Studio (${defaultAccent === 'RP' ? 'UK RP' : 'US GA'})`
+        : audioSource === 'custom'
+          ? `Custom RP Studio (${defaultAccent === 'RP' ? 'UK RP' : 'US GA'})`
+          : audioSource === 'studio'
+            ? `Dictionary Studio (${defaultAccent === 'RP' ? 'UK RP' : 'US GA'})`
+            : defaultAccent === 'RP'
+              ? selectedRpVoice?.name ?? 'en-GB (System Fallback)'
+              : selectedGaVoice?.name ?? 'en-US (System Fallback)',
   };
 }

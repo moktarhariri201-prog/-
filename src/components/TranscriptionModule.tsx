@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -73,7 +73,7 @@ function computeSymbolDiff(entered: string, expected: string): DiffToken[] {
 }
 
 export function TranscriptionModule() {
-  const { accent } = usePhonetics();
+  const { accent, isProfileReady } = usePhonetics();
   const [categoryFilter, setCategoryFilter] = useState<'All' | PracticeWord['category']>('All');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [inputValue, setInputValue] = useState('');
@@ -96,6 +96,64 @@ export function TranscriptionModule() {
   const [solvedIds, setSolvedIds] = useState<string[]>([]);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    let cancelled = false;
+
+    Promise.resolve().then(() => {
+      if (cancelled) return;
+      try {
+        const raw = window.localStorage.getItem('pf_transcription_solved_ids');
+        if (raw) {
+          const parsed = JSON.parse(raw) as unknown;
+          if (Array.isArray(parsed)) {
+            const loaded = parsed.filter((item): item is string => typeof item === 'string');
+            if (loaded.length > 0) {
+              setSolvedIds((prev) => Array.from(new Set([...prev, ...loaded])));
+            }
+          }
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isProfileReady) return;
+    let cancelled = false;
+
+    async function loadProgress() {
+      try {
+        const res = await fetch('/api/transcription', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = (await res.json()) as { ok?: boolean; solvedIds?: string[] };
+        if (cancelled || !data.ok || !Array.isArray(data.solvedIds)) return;
+
+        setSolvedIds((prev) => {
+          const merged = Array.from(new Set([...prev, ...data.solvedIds!]));
+          try {
+            window.localStorage.setItem('pf_transcription_solved_ids', JSON.stringify(merged));
+          } catch {
+            // Ignore storage errors
+          }
+          return merged;
+        });
+      } catch {
+        // Offline resilience: keep local state
+      }
+    }
+
+    loadProgress();
+    return () => {
+      cancelled = true;
+    };
+  }, [isProfileReady]);
 
   const filteredWords = useMemo(() => {
     if (categoryFilter === 'All') return PRACTICE_WORDS;
@@ -201,8 +259,29 @@ export function TranscriptionModule() {
 
     if (isCorrect) {
       const key = `${accent}:${currentWord.id}`;
-      setSolvedIds((prev) => (prev.includes(key) ? prev : [...prev, key]));
+      setSolvedIds((prev) => {
+        const next = prev.includes(key) ? prev : [...prev, key];
+        try {
+          window.localStorage.setItem('pf_transcription_solved_ids', JSON.stringify(next));
+        } catch {
+          // Ignore storage errors
+        }
+        return next;
+      });
     }
+
+    fetch('/api/transcription', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        wordId: currentWord.id,
+        accent,
+        isMastered: isCorrect,
+        submittedIpa: normalized,
+      }),
+    }).catch(() => {
+      // Offline resilience: local state already updated
+    });
   };
 
   const handleReveal = () => {

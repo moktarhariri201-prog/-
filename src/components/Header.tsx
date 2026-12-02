@@ -129,10 +129,12 @@ export function Header({ activeTab, onTabChange }: HeaderProps) {
                 {isSpeechSupported
                   ? `${accent === 'RP' ? 'UK' : 'US'} · ${
                       audioSource === 'phoneme'
-                        ? 'Phoneme WAV'
-                        : audioSource === 'studio'
-                          ? 'Studio Audio'
-                          : 'Browser TTS'
+                        ? 'Phoneme Studio'
+                        : audioSource === 'custom'
+                          ? 'Custom Studio'
+                          : audioSource === 'studio'
+                            ? 'Studio Audio'
+                            : 'Browser TTS'
                     }`
                   : 'No Audio'}
               </span>
