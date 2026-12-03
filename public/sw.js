@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phonetics-folio-v1';
+const CACHE_NAME = 'phonetics-folio-v2';
 const PRECACHE_URLS = ['/', '/manifest.webmanifest', '/icon.svg', '/icon-192x192.png', '/icon-512x512.png'];
 
 self.addEventListener('install', (event) => {
@@ -23,6 +23,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
